@@ -11,7 +11,7 @@
 
 
 /* 1. CONTENIDO ------------------------------------------------
-   Editá los textos acá. En "img" poné la ruta de la imagen real
+   Editá los textos acá. En 'img' poné la ruta de la imagen real
    (ej: 'img/ilu1.jpg'). Si queda vacío se muestra el placeholder. */
 
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
@@ -78,10 +78,10 @@ const $  = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 const mouse = { x: -999, y: -999 };
 
-// Caja de imagen: con "img" muestra la foto, sin "img" el placeholder holográfico
+// Caja de imagen: con 'img' muestra la foto, sin 'img' el placeholder holográfico
 const ph = (label, cls = '', img = '') => {
-  const style = img ? `style="background:url(${img}) center/cover;animation:none"` : '';
-  return `<div class="ph ${cls}" ${style}><span>${label}</span></div>`;
+  const style = img ? `style='background:url(${img}) center/cover;animation:none'` : '';
+  return `<div class='ph ${cls}' ${style}><span>${label}</span></div>`;
 };
 
 
@@ -93,19 +93,19 @@ function render() {
 
   // Discurso: cada palabra en un <span> para iluminarla al scrollear
   const speech = $('#speech');
-  speech.innerHTML = speech.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join('');
+  speech.innerHTML = speech.textContent.split(' ').map((w) => `<span class='w'>${w}</span>`).join('');
 
   $('#gal').innerHTML = CONTENT.ilustraciones.map((i) => ph(i.label, 'tilt', i.img)).join('');
 
   $('#tl').innerHTML = '<i></i>' + CONTENT.activaciones.map((a) => `
-    <div class="card" data-img="${a.img}">
-      <div class="tag">${a.tag}</div>
+    <div class='card' data-img='${a.img}'>
+      <div class='tag'>${a.tag}</div>
       <h3>${a.titulo}</h3>
       <p>${a.texto}</p>
     </div>`).join('');
 
   $('#frag').innerHTML = CONTENT.fragmentos.map((f) => `
-    <div class="card tilt">
+    <div class='card tilt'>
       ${ph('Dispositivo de la muestra', 'wide', f.img)}
       <h3>${f.titulo}</h3>
       <p>${f.texto}</p>
@@ -113,18 +113,18 @@ function render() {
 
   // Moodboard: cada foto se posiciona con x, y, w (en %), a (proporción), r (giro) y z (capa)
   $('#sen').innerHTML = CONTENT.sentidos.map((s, i) => `
-    <figure class="shot${s.img ? '' : ' empty'}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;aspect-ratio:${s.a};--r:${s.r}deg;z-index:${s.z};animation-duration:${6 + (i % 4)}s;animation-delay:-${i * 0.9}s">
-      ${s.img ? `<img src="${s.img}" alt="${s.nombre}">` : ''}
+    <figure class='shot${s.img ? '' : ' empty'}' style='left:${s.x}%;top:${s.y}%;width:${s.w}%;aspect-ratio:${s.a};--r:${s.r}deg;z-index:${s.z};animation-duration:${6 + (i % 4)}s;animation-delay:-${i * 0.9}s'>
+      ${s.img ? `<img src='${s.img}' alt='${s.nombre}'>` : ''}
       <figcaption>${s.nombre}</figcaption>
     </figure>`).join('');
 
-  $('#lnk').innerHTML = CONTENT.enlaces.map((l) => `<a href="${l.url}">${l.nombre} ↗</a>`).join('');
+  $('#lnk').innerHTML = CONTENT.enlaces.map((l) => `<a href='${l.url}'>${l.nombre} ↗</a>`).join('');
 
   $('#team').innerHTML = CONTENT.equipo.map((m) => `
-    <div class="card tilt">
-      <div class="av" ${m.img ? `style="background:url(${m.img}) center/cover;animation:none"` : ''}></div>
+    <div class='card tilt'>
+      <div class='av' ${m.img ? `style='background:url(${m.img}) center/cover;animation:none'` : ''}></div>
       <h3>${m.nombre}</h3>
-      <p class="tag" style="margin-top:.4rem">${m.rol}</p>
+      <p class='tag' style='margin-top:.4rem'>${m.rol}</p>
       <p>${m.texto}</p>
     </div>`).join('');
 }
@@ -182,7 +182,7 @@ function initCursorGlow() {
   });
 }
 
-// Tarjetas con clase "tilt": se inclinan en 3D y brillan según el mouse
+// Tarjetas con clase 'tilt': se inclinan en 3D y brillan según el mouse
 function initTilt() {
   $$('.tilt').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -201,13 +201,13 @@ function initTilt() {
 function initHoverPreview() {
   const peek = document.createElement('div');
   peek.id = 'peek';
-  peek.innerHTML = '<img alt="">';
+  peek.innerHTML = '<img alt=''>';
   document.body.appendChild(peek);
   const img = peek.querySelector('img');
 
   gsap.set(peek, { xPercent: -50, yPercent: -50, scale: 0.6, autoAlpha: 0 });
 
-  // quickTo = seguimiento suave del mouse (la imagen "flota" detrás del cursor)
+  // quickTo = seguimiento suave del mouse (la imagen 'flota' detrás del cursor)
   const moveX = gsap.quickTo(peek, 'x', { duration: 0.5, ease: 'power3' });
   const moveY = gsap.quickTo(peek, 'y', { duration: 0.5, ease: 'power3' });
   const tilt  = gsap.quickTo(peek, 'rotation', { duration: 0.6, ease: 'power3' });
@@ -268,7 +268,7 @@ function initNavbar() {
 
 /* 5. ANIMACIONES (GSAP) -------------------------------------- */
 
-// Configuración común de parallax "scrub" (la animación sigue al scroll)
+// Configuración común de parallax 'scrub' (la animación sigue al scroll)
 const scrub = (trigger, start = 'top bottom', end = 'bottom top') =>
   ({ trigger, scrub: true, start, end });
 
@@ -323,7 +323,7 @@ function animateParallax() {
 }
 
 
-// Moodboard: las fotos "caen" una a una al llegar a la sección
+// Moodboard: las fotos 'caen' una a una al llegar a la sección
 function animateMoodboard() {
   gsap.from('.shot', {
     y: 80, scale: 0.7, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'back.out(1.4)',
