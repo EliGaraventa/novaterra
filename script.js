@@ -11,7 +11,7 @@
 
 
 /* 1. CONTENIDO ------------------------------------------------
-   Editá los textos acá. En 'img' poné la ruta de la imagen real
+   Editá los textos acá. En "img" poné la ruta de la imagen real
    (ej: 'img/ilu1.jpg'). Si queda vacío se muestra el placeholder. */
 
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
@@ -30,13 +30,13 @@ const CONTENT = {
 
   activaciones: [
     { tag: 'Activación 01 · Espacio Urbano', titulo: 'Tags y Runas', texto: 'Graffiti con el user de Instagram @renmorphia, runas y tags de representaciones simbólicas de fragmentos de Novaterra y el proceso de renmorphia. ', img: 'img/espacioU.png' },
-    { tag: 'Activación 02 · Instagram',titulo: 'Dato Digital', texto: 'Publicaciones que al verse juntas desde la perspectiva del perfil total, revelan el url de la NetArt. ', img: 'img/ig.png' },
+    { tag: 'Activación 02 · Instagram', titulo: 'Dato Digital', texto: 'Publicaciones que al verse juntas desde la perspectiva del perfil total, revelan el url de la NetArt. ', img: 'img/ig.png' },
     { tag: 'Activación 03 · Net-Art', titulo: 'Material Lúdico', texto: 'Web NetArt renmorphia.net. Con el paso de los días el usuario puede despejar la trama domesca haciendo hover con el mouse, después mover las imágenes para descubrir el mapa que nos va a guiar a la siguiente activación.  ', img: 'img/net.png' },
     { tag: 'Activación 04 · Web', titulo: 'Soporte Digital', texto: 'Web con el mapa de la ciudad de La Plata donde solo de noche y desde ciertos perspectivas se revelan las ubicaciones de la siguiente activación.', img: 'img/web.png' },
-    { tag: 'Activación 05 · Afiche y Stickers',titulo: 'Arte Gráfico', texto: 'Si indagamos lo suficiente, dentro del domo, un afiche revela el dia ubicación y hora de la performance. ', img: 'img/poster.png' },
-    { tag: 'Activación 06 · Performance',titulo: 'Vestigios: Un camino a Renmorphia', texto: 'La performer, quien personifica a la sopa primordial que nos transforma, va recolectándose y renmorphiandose a si misma desprendiendo su piel y dejándose atrás para descubrirse e invitarnos a hacerlo con ella. ', img: 'img/perfo.png' },
+    { tag: 'Activación 05 · Afiche y Stickers', titulo: 'Arte Gráfico', texto: 'Si indagamos lo suficiente, dentro del domo, un afiche revela el dia ubicación y hora de la performance. ', img: 'img/poster.png' },
+    { tag: 'Activación 06 · Performance', titulo: 'Vestigios: Un camino a Renmorphia', texto: 'La performer, quien personifica a la sopa primordial que nos transforma, va recolectándose y renmorphiandose a si misma desprendiendo su piel y dejándose atrás para descubrirse e invitarnos a hacerlo con ella. ', img: 'img/perfo.png' },
   ],
-  
+
   fragmentos: [
     { titulo: 'Fragmentos', texto: 'En Novaterra, la llegada de la Sopa Primordial generó una red viva que conecta a todas las formas de vida. Esta instalación representa uno de sus rituales colectivos mediante una colonia orgánica inicialmente cerrada en nastia perceptiva, rodeada por cuatro frutos bioluminiscentes. Cuando cuatro personas consumen la totalidad de los frutos, se incorporan simbólicamente a la red, la colonia despierta, se abre y revela el núcleo de Sopa Primordial en su interior. Luego, los participantes arrojan fragmentos biológicos al núcleo guiados por recorridos de luz para observar su potencial transformador, transmitiendo curiosidad, asombro y pertenencia mediante la participación colectiva.', img: 'img/Fragmento.png' },
   ],
@@ -62,12 +62,12 @@ const CONTENT = {
   ],
 
   equipo: [
-    { nombre: 'Natalia Aguilera', rol: 'Interaccion',          texto: '', img: 'img/Girls/Nat.png'},
-    { nombre: 'Luna De Rito', rol: 'Hardware/Software',        texto: '', img: 'img/Girls/Luna.png'},
-    { nombre: 'Eliana Garaventa', rol: 'Hardware/Software',   texto: '', img: 'img/Girls/eli.png' },
-    { nombre: 'Paula Mendes', rol: 'Identidad Visual/Redes',     texto: '', img: 'img/Girls/Paula.png' },
+    { nombre: 'Natalia Aguilera', rol: 'Interaccion', texto: '', img: 'img/Girls/Nat.png' },
+    { nombre: 'Luna De Rito', rol: 'Hardware/Software', texto: '', img: 'img/Girls/Luna.png' },
+    { nombre: 'Eliana Garaventa', rol: 'Hardware/Software', texto: '', img: 'img/Girls/eli.png' },
+    { nombre: 'Paula Mendes', rol: 'Identidad Visual/Redes', texto: '', img: 'img/Girls/Paula.png' },
     { nombre: 'Catalina Rossi', rol: 'Materialidad', texto: '', img: 'img/Girls/Cat.png' },
-    { nombre: 'Sofia Gramajo', rol: 'Escenografía',         texto: '', img: 'img/Girls/Sof.png' },
+    { nombre: 'Sofia Gramajo', rol: 'Escenografía', texto: '', img: 'img/Girls/Sof.png' },
   ],
 };
 
@@ -78,10 +78,10 @@ const $  = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 const mouse = { x: -999, y: -999 };
 
-// Caja de imagen: con 'img' muestra la foto, sin 'img' el placeholder holográfico
+// Caja de imagen: con "img" muestra la foto, sin "img" el placeholder holográfico
 const ph = (label, cls = '', img = '') => {
-  const style = img ? `style='background:url(${img}) center/cover;animation:none'` : '';
-  return `<div class='ph ${cls}' ${style}><span>${label}</span></div>`;
+  const style = img ? `style="background:url(${img}) center/cover;animation:none"` : '';
+  return `<div class="ph ${cls}" ${style}><span>${label}</span></div>`;
 };
 
 
@@ -93,19 +93,19 @@ function render() {
 
   // Discurso: cada palabra en un <span> para iluminarla al scrollear
   const speech = $('#speech');
-  speech.innerHTML = speech.textContent.split(' ').map((w) => `<span class='w'>${w}</span>`).join('');
+  speech.innerHTML = speech.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join('');
 
   $('#gal').innerHTML = CONTENT.ilustraciones.map((i) => ph(i.label, 'tilt', i.img)).join('');
 
   $('#tl').innerHTML = '<i></i>' + CONTENT.activaciones.map((a) => `
-    <div class='card' data-img='${a.img}'>
-      <div class='tag'>${a.tag}</div>
+    <div class="card" data-img="${a.img}">
+      <div class="tag">${a.tag}</div>
       <h3>${a.titulo}</h3>
       <p>${a.texto}</p>
     </div>`).join('');
 
   $('#frag').innerHTML = CONTENT.fragmentos.map((f) => `
-    <div class='card tilt'>
+    <div class="card tilt">
       ${ph('Dispositivo de la muestra', 'wide', f.img)}
       <h3>${f.titulo}</h3>
       <p>${f.texto}</p>
@@ -113,18 +113,18 @@ function render() {
 
   // Moodboard: cada foto se posiciona con x, y, w (en %), a (proporción), r (giro) y z (capa)
   $('#sen').innerHTML = CONTENT.sentidos.map((s, i) => `
-    <figure class='shot${s.img ? '' : ' empty'}' style='left:${s.x}%;top:${s.y}%;width:${s.w}%;aspect-ratio:${s.a};--r:${s.r}deg;z-index:${s.z};animation-duration:${6 + (i % 4)}s;animation-delay:-${i * 0.9}s'>
-      ${s.img ? `<img src='${s.img}' alt='${s.nombre}'>` : ''}
+    <figure class="shot${s.img ? '' : ' empty'}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;aspect-ratio:${s.a};--r:${s.r}deg;z-index:${s.z};animation-duration:${6 + (i % 4)}s;animation-delay:-${i * 0.9}s">
+      ${s.img ? `<img src="${s.img}" alt="${s.nombre}">` : ''}
       <figcaption>${s.nombre}</figcaption>
     </figure>`).join('');
 
-  $('#lnk').innerHTML = CONTENT.enlaces.map((l) => `<a href='${l.url}'>${l.nombre} ↗</a>`).join('');
+  $('#lnk').innerHTML = CONTENT.enlaces.map((l) => `<a href="${l.url}">${l.nombre} ↗</a>`).join('');
 
   $('#team').innerHTML = CONTENT.equipo.map((m) => `
-    <div class='card tilt'>
-      <div class='av' ${m.img ? `style='background:url(${m.img}) center/cover;animation:none'` : ''}></div>
+    <div class="card tilt">
+      <div class="av" ${m.img ? `style="background:url(${m.img}) center/cover;animation:none"` : ''}></div>
       <h3>${m.nombre}</h3>
-      <p class='tag' style='margin-top:.4rem'>${m.rol}</p>
+      <p class="tag" style="margin-top:.4rem">${m.rol}</p>
       <p>${m.texto}</p>
     </div>`).join('');
 }
@@ -182,7 +182,7 @@ function initCursorGlow() {
   });
 }
 
-// Tarjetas con clase 'tilt': se inclinan en 3D y brillan según el mouse
+// Tarjetas con clase "tilt": se inclinan en 3D y brillan según el mouse
 function initTilt() {
   $$('.tilt').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -201,13 +201,13 @@ function initTilt() {
 function initHoverPreview() {
   const peek = document.createElement('div');
   peek.id = 'peek';
-  peek.innerHTML = '<img alt=''>';
+  peek.innerHTML = '<img alt="">';
   document.body.appendChild(peek);
   const img = peek.querySelector('img');
 
   gsap.set(peek, { xPercent: -50, yPercent: -50, scale: 0.6, autoAlpha: 0 });
 
-  // quickTo = seguimiento suave del mouse (la imagen 'flota' detrás del cursor)
+  // quickTo = seguimiento suave del mouse (la imagen "flota" detrás del cursor)
   const moveX = gsap.quickTo(peek, 'x', { duration: 0.5, ease: 'power3' });
   const moveY = gsap.quickTo(peek, 'y', { duration: 0.5, ease: 'power3' });
   const tilt  = gsap.quickTo(peek, 'rotation', { duration: 0.6, ease: 'power3' });
@@ -268,7 +268,7 @@ function initNavbar() {
 
 /* 5. ANIMACIONES (GSAP) -------------------------------------- */
 
-// Configuración común de parallax 'scrub' (la animación sigue al scroll)
+// Configuración común de parallax "scrub" (la animación sigue al scroll)
 const scrub = (trigger, start = 'top bottom', end = 'bottom top') =>
   ({ trigger, scrub: true, start, end });
 
@@ -323,7 +323,7 @@ function animateParallax() {
 }
 
 
-// Moodboard: las fotos 'caen' una a una al llegar a la sección
+// Moodboard: las fotos "caen" una a una al llegar a la sección
 function animateMoodboard() {
   gsap.from('.shot', {
     y: 80, scale: 0.7, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'back.out(1.4)',
