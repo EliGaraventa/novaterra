@@ -1,0 +1,770 @@
+/* NOVATERRA · style.css
+   Para cambiar los colores de la marca: sección 1 (VARIABLES). */
+
+/* ==========================================================
+   1. VARIABLES (colores y tema claro/oscuro)
+   ========================================================== */
+
+:root {
+  --bg: #fbf3ff;
+  --bg2: #efe3ff;
+  --tx: #2a1b4d;
+  --mut: #6b5a8f;
+  --card: rgba(255,255,255,.55);
+  --line: rgba(120,80,200,.2);
+  --pink: #ff8fcf;
+  --violet: #a98bff;
+  --blue: #6cc4ff;
+  --holo: linear-gradient(115deg,var(--pink),var(--violet),var(--blue),var(--pink),var(--violet));
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0826;
+    --bg2: #1c0f45;
+    --tx: #f6eeff;
+    --mut: #b9a8e6;
+    --card: rgba(255,255,255,.07);
+    --line: rgba(200,170,255,.22);
+  }
+
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f0826;
+  --bg2: #1c0f45;
+  --tx: #f6eeff;
+  --mut: #b9a8e6;
+  --card: rgba(255,255,255,.07);
+  --line: rgba(200,170,255,.22);
+}
+
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+
+html {
+  scroll-padding-top: env(safe-area-inset-top,0px);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font: 300 1.05rem/1.7 Outfit,system-ui,sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(60vw 60vw at 10% 10%,color-mix(in srgb,var(--pink) 30%,transparent),transparent),radial-gradient(60vw 60vw at 90% 40%,color-mix(in srgb,var(--blue) 28%,transparent),transparent),radial-gradient(70vw 70vw at 30% 100%,color-mix(in srgb,var(--violet) 30%,transparent),transparent);
+}
+
+
+/* ==========================================================
+   3. FONDO Y EFECTOS GLOBALES
+   ========================================================== */
+
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#glow {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle,color-mix(in srgb,var(--pink) 35%,transparent),transparent 65%);
+  mix-blend-mode: plus-lighter;
+  opacity: .7;
+}
+
+
+/* ==========================================================
+   4. TIPOGRAFÍA Y TEXTO HOLOGRÁFICO
+   ========================================================== */
+
+h1,
+h2,
+h3 {
+  font-family: Fraunces,Georgia,serif;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.holo {
+  background: var(--holo);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shift 8s linear infinite;
+}
+
+@keyframes shift {
+  to {
+    background-position: 300% 0;
+  }
+
+}
+
+
+/* ==========================================================
+   5. NAVBAR
+   ========================================================== */
+
+nav {
+  position: fixed;
+  top: calc(.9rem + env(safe-area-inset-top,0px));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: .5rem .5rem .5rem 1.4rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb,var(--bg) 45%,transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 8px 40px color-mix(in srgb,var(--violet) 25%,transparent);
+  max-width: calc(100vw - 1.5rem);
+  transition: translate .7s cubic-bezier(.2,.8,.2,1),opacity .5s;
+}
+
+nav.hide {
+  translate: -50% -220%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+nav b {
+  font: 600 1.05rem Fraunces,serif;
+  letter-spacing: .14em;
+}
+
+nav button {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--holo);
+  background-size: 300% 100%;
+  animation: shift 6s linear infinite;
+  color: #2a1b4d;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+nav .l {
+  display: flex;
+  gap: .15rem;
+  font-size: .85rem;
+}
+
+nav a {
+  color: var(--mut);
+  text-decoration: none;
+  padding: .5rem .95rem;
+  border-radius: 99px;
+  transition: background .3s,color .3s;
+}
+
+nav a:hover,
+nav a.on {
+  color: #2a1b4d;
+  background: var(--holo);
+  background-size: 200% 100%;
+}
+
+@media (max-width:860px) {
+  nav {
+    gap: 1rem;
+    padding: .4rem .4rem .4rem 1.2rem;
+    width: calc(100vw - 1.5rem);
+    justify-content: space-between;
+  }
+
+  nav button {
+    display: block;
+  }
+
+  nav .l {
+    display: none;
+    position: absolute;
+    top: calc(100% + .6rem);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: .7rem;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  nav.open .l {
+    display: flex;
+  }
+
+}
+
+
+/* ==========================================================
+   6. SECCIONES (layout general)
+   ========================================================== */
+
+section {
+  position: relative;
+  padding: min(14vh,8rem) 6vw;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: .75rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(2.2rem,6vw,4.2rem);
+  margin-bottom: 2rem;
+}
+
+
+/* ==========================================================
+   7. HERO
+   ========================================================== */
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  max-width: none;
+}
+
+#hero h1 {
+  font-size: clamp(3.5rem,16vw,12rem);
+  letter-spacing: .04em;
+  font-weight: 600;
+}
+
+#hero h1 span {
+  display: inline-block;
+}
+
+#hero p {
+  max-width: 34rem;
+  color: var(--mut);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  background: radial-gradient(circle at 30% 30%,#fff,var(--pink) 30%,var(--violet) 60%,var(--blue));
+  opacity: .55;
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -28px;
+  }
+
+}
+
+.orb.sd {
+  z-index: -1;
+  opacity: .35;
+  pointer-events: none;
+}
+
+.ph {
+  translate: 0 var(--py,0px);
+}
+.ph video,
+.ph iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: inherit;
+}
+
+.ph video,
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.grid.stack {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.scroll {
+  margin-top: 3rem;
+  width: 1px;
+  height: 60px;
+  background: var(--holo);
+  animation: drop 2s infinite;
+}
+
+@keyframes drop {
+  0% {
+    scale: 1 0;
+    transform-origin: top;
+  }
+
+  50% {
+    scale: 1 1;
+    transform-origin: top;
+  }
+
+  51% {
+    transform-origin: bottom;
+  }
+
+  100% {
+    scale: 1 0;
+    transform-origin: bottom;
+  }
+
+}
+
+
+/* ==========================================================
+   8. CINTA DE PALABRAS
+   ========================================================== */
+
+.marq {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 1px solid var(--line);
+  padding: 1rem 0;
+  font: italic 300 1.6rem Fraunces,serif;
+  color: var(--mut);
+}
+
+.marq div {
+  display: inline-block;
+  animation: mq 30s linear infinite;
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* ==========================================================
+   9. LAYOUT DE 2 COLUMNAS
+   ========================================================== */
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width:760px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================================
+   10. DISCURSO
+   ========================================================== */
+
+#discurso p {
+  font: 300 clamp(1.5rem,3.6vw,2.6rem)/1.35 Fraunces,serif;
+}
+
+.w {
+  opacity: .15;
+  display: inline-block;
+  margin-right: .28em;
+}
+
+
+/* ==========================================================
+   11. GRILLAS, TARJETAS E IMÁGENES
+   ========================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 1.4rem;
+}
+
+.card,
+.ph {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: box-shadow .4s;
+}
+
+.card {
+  padding: 1.6rem;
+}
+
+.card::after,
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: .4s;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%),linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--pink) 25%,transparent),color-mix(in srgb,var(--blue) 25%,transparent),transparent 70%);
+  mix-blend-mode: overlay;
+}
+
+.card:hover::after,
+.ph:hover::after {
+  opacity: 1;
+}
+
+.card:hover,
+.ph:hover {
+  box-shadow: 0 20px 60px color-mix(in srgb,var(--violet) 35%,transparent);
+}
+
+.ph {
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2rem;
+  font-size: .85rem;
+  color: var(--tx);
+  background: var(--holo),var(--card);
+  background-size: 300% 300%;
+  animation: shift 14s linear infinite;
+}
+
+.ph.wide {
+  aspect-ratio: 16/9;
+}
+
+.card>.ph {
+  margin-bottom: 1rem;
+}
+
+#frag {
+  grid-template-columns: minmax(0,820px);
+}
+
+#gal {
+  gap: 2.2rem 1.4rem;
+}
+
+.grid+p {
+  margin-top: 2.6rem!important;
+}
+
+/* Multisensorialidad: moodboard de fotos superpuestas (se arma desde script.js) */
+.mood {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  margin-top: 1rem;
+}
+
+.shot {
+  position: absolute;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--holo);
+  background-size: 300% 300%;
+  box-shadow: 0 18px 50px rgba(20,5,60,.35);
+  rotate: var(--r,0deg);
+  animation: drift 7s ease-in-out infinite;
+  transition: rotate .5s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shot figcaption {
+  position: absolute;
+  left: .7rem;
+  bottom: .7rem;
+  font-size: .75rem;
+  padding: .25rem .7rem;
+  border-radius: 99px;
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+/* Hover: la foto se endereza, crece y pasa al frente */
+.shot:hover {
+  z-index: 50 !important;
+  rotate: 0deg;
+  scale: 1.08;
+  box-shadow: 0 30px 80px color-mix(in srgb,var(--violet) 50%,transparent);
+}
+
+.shot:hover figcaption,
+.shot.empty figcaption {
+  opacity: 1;
+}
+
+@keyframes drift {
+  50% {
+    translate: 0 -10px;
+  }
+
+}
+
+@media (hover:none) {
+  .shot figcaption {
+    opacity: 1;
+  }
+
+}
+
+.ph span {
+  background: var(--card);
+  padding: .3rem .8rem;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+
+
+/* ==========================================================
+   12. IDENTIDAD VISUAL
+   ========================================================== */
+
+.sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.sw div {
+  flex: 1 1 140px;
+  height: 150px;
+  border-radius: 20px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-end;
+  font-size: .8rem;
+  color: #2a1b4d;
+  transition: flex-grow .4s;
+}
+
+.sw div:hover {
+  flex-grow: 2.4;
+}
+
+.type {
+  font: 600 3rem Fraunces,serif;
+}
+
+
+/* ==========================================================
+   13. TRANSMEDIA (línea de tiempo)
+   ========================================================== */
+
+.tl {
+  position: relative;
+  padding-left: 2.4rem;
+}
+
+.tl i {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--holo);
+  transform-origin: top;
+  border-radius: 2px;
+}
+
+.tl .card {
+  margin-bottom: 1.4rem;
+}
+
+.tl .card::before {
+  content: "";
+  position: absolute;
+  left: calc(-2.4rem - 1px);
+  top: 1.9rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--holo);
+}
+
+.tl .card {
+  overflow: visible;
+}
+
+/* Sin brillo/inclinación: al hacer hover las otras activaciones se apagan un poco */
+.tl .card {
+  transition: box-shadow .4s, filter .4s;
+}
+
+.tl .card::after {
+  display: none;
+}
+
+.tl:hover .card:not(:hover) {
+  filter: brightness(.7) saturate(.7);
+}
+
+/* Imagen que sigue al mouse (la crea initHoverPreview en script.js) */
+#peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(320px,70vw);
+  aspect-ratio: 4/5;
+  border-radius: 22px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 15;
+  border: 1px solid var(--line);
+  background: var(--holo);
+  box-shadow: 0 30px 80px color-mix(in srgb,var(--violet) 45%,transparent);
+}
+
+#peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tag {
+  display: inline-block;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: .4rem;
+}
+
+
+/* ==========================================================
+   14. ENLACES
+   ========================================================== */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+
+.links a {
+  padding: .8rem 1.5rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: background .4s,color .4s,translate .4s;
+}
+
+.links a:hover {
+  background: var(--holo);
+  background-size: 200% 100%;
+  color: #2a1b4d;
+  translate: 0 -4px;
+}
+
+
+/* ==========================================================
+   15. EQUIPO
+   ========================================================== */
+
+.av {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--holo);
+  background-size: 300% 300%;
+  animation: shift 6s linear infinite;
+  margin-bottom: 1rem;
+}
+
+
+/* ==========================================================
+   16. FOOTER
+   ========================================================== */
+
+footer {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--mut);
+  font-size: .85rem;
+}
+
+
+/* ==========================================================
+   17. ACCESIBILIDAD
+   ========================================================== */
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation: none!important;
+  }
+
+}
+
