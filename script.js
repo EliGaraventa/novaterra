@@ -20,40 +20,40 @@ const CONTENT = {
   marquee: ['Transformarse', 'Sopa Primordial', 'Crisalida', 'Metamorfosis', 'Descubrirse'],
 
   ilustraciones: [
-    { label: 'Alimento autoctono', img: '/img/1.png' },
-    { label: 'Sopa Primordial ', img: '/img/2.png' },
-    { label: 'Flor Resonante', img: '/img/3.png' },
-    { label: 'Estructura Habitacional', img: '/img/4.png' },
-    { label: 'Colonia Micelar', img: '/img/5.png' },
-    { label: 'Membrana Translúcida', img: '/img/6.png' },
+    { label: 'Alimento autoctono', img: 'img/1.png' },
+    { label: 'Sopa Primordial ', img: 'img/2.png' },
+    { label: 'Flor Resonante', img: 'img/3.png' },
+    { label: 'Estructura Habitacional', img: 'img/4.png' },
+    { label: 'Colonia Micelar', img: 'img/5.png' },
+    { label: 'Membrana Translúcida', img: 'img/6.png' },
   ],
 
   activaciones: [
-    { tag: 'Activación 01 · Espacio Urbano', titulo: 'Tags y Runas', texto: 'Graffiti con el user de Instagram @renmorphia, runas y tags de representaciones simbólicas de fragmentos de Novaterra y el proceso de renmorphia. ', img: '/img/espacioU.png' },
-    { tag: 'Activación 02 · Instagram',titulo: 'Dato Digital', texto: 'Publicaciones que al verse juntas desde la perspectiva del perfil total, revelan el url de la NetArt. ', img: '/img/ig.png' },
-    { tag: 'Activación 03 · Net-Art', titulo: 'Material Lúdico', texto: 'Web NetArt renmorphia.net. Con el paso de los días el usuario puede despejar la trama domesca haciendo hover con el mouse, después mover las imágenes para descubrir el mapa que nos va a guiar a la siguiente activación.  ', img: '/img/net.png' },
-    { tag: 'Activación 04 · Web', titulo: 'Soporte Digital', texto: 'Web con el mapa de la ciudad de La Plata donde solo de noche y desde ciertos perspectivas se revelan las ubicaciones de la siguiente activación.', img: '/img/web.png' },
-    { tag: 'Activación 05 · Afiche y Stickers',titulo: 'Arte Gráfico', texto: 'Si indagamos lo suficiente, dentro del domo, un afiche revela el dia ubicación y hora de la performance. ', img: '/img/poster.png' },
-    { tag: 'Activación 06 · Performance',titulo: 'Vestigios: Un camino a Renmorphia', texto: 'La performer, quien personifica a la sopa primordial que nos transforma, va recolectándose y renmorphiandose a si misma desprendiendo su piel y dejándose atrás para descubrirse e invitarnos a hacerlo con ella. ', img: '/img/perfo.png' },
+    { tag: 'Activación 01 · Espacio Urbano', titulo: 'Tags y Runas', texto: 'Graffiti con el user de Instagram @renmorphia, runas y tags de representaciones simbólicas de fragmentos de Novaterra y el proceso de renmorphia. ', img: 'img/espacioU.png' },
+    { tag: 'Activación 02 · Instagram',titulo: 'Dato Digital', texto: 'Publicaciones que al verse juntas desde la perspectiva del perfil total, revelan el url de la NetArt. ', img: 'img/ig.png' },
+    { tag: 'Activación 03 · Net-Art', titulo: 'Material Lúdico', texto: 'Web NetArt renmorphia.net. Con el paso de los días el usuario puede despejar la trama domesca haciendo hover con el mouse, después mover las imágenes para descubrir el mapa que nos va a guiar a la siguiente activación.  ', img: 'img/net.png' },
+    { tag: 'Activación 04 · Web', titulo: 'Soporte Digital', texto: 'Web con el mapa de la ciudad de La Plata donde solo de noche y desde ciertos perspectivas se revelan las ubicaciones de la siguiente activación.', img: 'img/web.png' },
+    { tag: 'Activación 05 · Afiche y Stickers',titulo: 'Arte Gráfico', texto: 'Si indagamos lo suficiente, dentro del domo, un afiche revela el dia ubicación y hora de la performance. ', img: 'img/poster.png' },
+    { tag: 'Activación 06 · Performance',titulo: 'Vestigios: Un camino a Renmorphia', texto: 'La performer, quien personifica a la sopa primordial que nos transforma, va recolectándose y renmorphiandose a si misma desprendiendo su piel y dejándose atrás para descubrirse e invitarnos a hacerlo con ella. ', img: 'img/perfo.png' },
   ],
   
   fragmentos: [
-    { titulo: 'Fragmentos', texto: 'En Novaterra, la llegada de la Sopa Primordial generó una red viva que conecta a todas las formas de vida. Esta instalación representa uno de sus rituales colectivos mediante una colonia orgánica inicialmente cerrada en nastia perceptiva, rodeada por cuatro frutos bioluminiscentes. Cuando cuatro personas consumen la totalidad de los frutos, se incorporan simbólicamente a la red, la colonia despierta, se abre y revela el núcleo de Sopa Primordial en su interior. Luego, los participantes arrojan fragmentos biológicos al núcleo guiados por recorridos de luz para observar su potencial transformador, transmitiendo curiosidad, asombro y pertenencia mediante la participación colectiva.', img: '/img/Fragmento.png' },
+    { titulo: 'Fragmentos', texto: 'En Novaterra, la llegada de la Sopa Primordial generó una red viva que conecta a todas las formas de vida. Esta instalación representa uno de sus rituales colectivos mediante una colonia orgánica inicialmente cerrada en nastia perceptiva, rodeada por cuatro frutos bioluminiscentes. Cuando cuatro personas consumen la totalidad de los frutos, se incorporan simbólicamente a la red, la colonia despierta, se abre y revela el núcleo de Sopa Primordial en su interior. Luego, los participantes arrojan fragmentos biológicos al núcleo guiados por recorridos de luz para observar su potencial transformador, transmitiendo curiosidad, asombro y pertenencia mediante la participación colectiva.', img: 'img/Fragmento.png' },
   ],
 
   sentidos: [
     // Moodboard · x, y = posición en %  |  w = ancho en %  |  a = proporción ancho/alto (1 = cuadrada, 0.8 = vertical, 1.5 = horizontal)
     //                r = giro en grados  |  z = capa (más alto = queda arriba)
-    { nombre: '', img: '/img/mood/1.png', x: 0, y: 2, w: 30, a: 0.8, r: -4, z: 2 },
-    { nombre: '', img: '/img/mood/2.png', x: 26, y: 0, w: 24, a: 1, r: 3, z: 3 },
-    { nombre: '', img: '/img/mood/3.png', x: 53, y: 3, w: 26, a: 0.75, r: -2, z: 2 },
-    { nombre: '', img: '/img/mood/4.png', x: 75, y: 0, w: 25, a: 0.8, r: 5, z: 4 },
-    { nombre: '', img: '/img/mood/5.png', x: 6, y: 35, w: 28, a: 1, r: 4, z: 5 },
-    { nombre: '', img: '/img/mood/6.png', x: 36, y: 23, w: 30, a: 1.6, r: -3, z: 6 },
-    { nombre: '', img: '/img/mood/7.png', x: 66, y: 34, w: 24, a: 0.8, r: 2, z: 3 },
-    { nombre: '', img: '/img/mood/8.png', x: 0, y: 66, w: 26, a: 0.75, r: -5, z: 4 },
-    { nombre: '', img: '/img/mood/9.png', x: 29, y: 52, w: 29, a: 1, r: 3, z: 7 },
-    { nombre: '', img: '/img/mood/10.png', x: 60, y: 64, w: 30, a: 1.5, r: -3, z: 5 },
+    { nombre: '', img: 'img/mood/1.png', x: 0, y: 2, w: 30, a: 0.8, r: -4, z: 2 },
+    { nombre: '', img: 'img/mood/2.png', x: 26, y: 0, w: 24, a: 1, r: 3, z: 3 },
+    { nombre: '', img: 'img/mood/3.png', x: 53, y: 3, w: 26, a: 0.75, r: -2, z: 2 },
+    { nombre: '', img: 'img/mood/4.png', x: 75, y: 0, w: 25, a: 0.8, r: 5, z: 4 },
+    { nombre: '', img: 'img/mood/5.png', x: 6, y: 35, w: 28, a: 1, r: 4, z: 5 },
+    { nombre: '', img: 'img/mood/6.png', x: 36, y: 23, w: 30, a: 1.6, r: -3, z: 6 },
+    { nombre: '', img: 'img/mood/7.png', x: 66, y: 34, w: 24, a: 0.8, r: 2, z: 3 },
+    { nombre: '', img: 'img/mood/8.png', x: 0, y: 66, w: 26, a: 0.75, r: -5, z: 4 },
+    { nombre: '', img: 'img/mood/9.png', x: 29, y: 52, w: 29, a: 1, r: 3, z: 7 },
+    { nombre: '', img: 'img/mood/10.png', x: 60, y: 64, w: 30, a: 1.5, r: -3, z: 5 },
   ],
 
   enlaces: [
@@ -62,12 +62,12 @@ const CONTENT = {
   ],
 
   equipo: [
-    { nombre: 'Natalia Aguilera', rol: 'Interaccion',          texto: '', img: '/img/Girls/Nat.png'},
-    { nombre: 'Luna De Rito', rol: 'Hardware/Software',        texto: '', img: '/img/Girls/Luna.png'},
-    { nombre: 'Eliana Garaventa', rol: 'Hardware/Software',   texto: '', img: '/img/Girls/eli.png' },
-    { nombre: 'Paula Mendes', rol: 'Identidad Visual/Redes',     texto: '', img: '/img/Girls/Paula.png' },
-    { nombre: 'Catalina Rossi', rol: 'Materialidad', texto: '', img: '/img/Girls/Cat.png' },
-    { nombre: 'Sofia Gramajo', rol: 'Escenografía',         texto: '', img: '/img/Girls/Sof.png' },
+    { nombre: 'Natalia Aguilera', rol: 'Interaccion',          texto: '', img: 'img/Girls/Nat.png'},
+    { nombre: 'Luna De Rito', rol: 'Hardware/Software',        texto: '', img: 'img/Girls/Luna.png'},
+    { nombre: 'Eliana Garaventa', rol: 'Hardware/Software',   texto: '', img: 'img/Girls/eli.png' },
+    { nombre: 'Paula Mendes', rol: 'Identidad Visual/Redes',     texto: '', img: 'img/Girls/Paula.png' },
+    { nombre: 'Catalina Rossi', rol: 'Materialidad', texto: '', img: 'img/Girls/Cat.png' },
+    { nombre: 'Sofia Gramajo', rol: 'Escenografía',         texto: '', img: 'img/Girls/Sof.png' },
   ],
 };
 
